@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Trocas de turma · Eletivas 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f9;--card:#fff;--ink:#102040;--mute:#5b6881;--line:#dbe2ec;--acc:#0b6e8a;--btnink:#fff;--okbg:#e3f5ea;--okink:#0e5a2c;--erbg:#fde8e8;--erink:#8a1c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1424;--card:#152037;--ink:#e8eefb;--mute:#97a5c0;--line:#27344f;--acc:#5cc3de;--btnink:#07202a;--okbg:#10331f;--okink:#a6e9bf;--erbg:#3b1717;--erink:#ffb4b4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Figtree,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 64px}
+h1{font:700 clamp(28px,7vw,40px)/1.05 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.card h2{font:700 19px/1.2 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+.box{position:relative;margin-top:8px}
+input[type=search],input[type=text]{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+input[type=search]:focus,input[type=text]:focus{outline:none;border-color:var(--acc)}
+.sug{list-style:none;margin:6px 0 0;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sug li button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;color:var(--ink);padding:11px 12px;border-radius:10px;cursor:pointer}
+.sug li button:hover,.sug li button:focus-visible{background:var(--bg);outline:none}
+.opts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.opt input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--card);box-shadow:0 0 0 1px var(--acc) inset}
+.t1{display:block;font-weight:600}
+.t2{display:block;font-size:13px;color:var(--mute)}
+.grp{font:600 14px Figtree,sans-serif;color:var(--mute);margin:14px 0 0;text-transform:uppercase;letter-spacing:.04em}
+details.more{margin-top:14px}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--acc);padding:6px 0}
+.btn{font:inherit;font-weight:600;font-size:16px;padding:13px 18px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:var(--btnink);cursor:pointer}
+.btn.sec{background:none;color:var(--acc)}
+.btn.small{font-size:14px;padding:7px 12px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.msg{color:var(--mute);padding:10px 2px;margin:0}
+.ok,.err{padding:12px 14px;border-radius:12px;margin:12px 0 0}
+.ok{background:var(--okbg);color:var(--okink)}
+.err{background:var(--erbg);color:var(--erink)}
+.res{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.res li{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;background:var(--bg)}
+.res .ct{display:block;margin-top:4px;word-break:break-word}
+.mine{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.mine li{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.small-note{color:var(--mute);font-size:13px;margin:22px 0 0}
+button:focus-visible,summary:focus-visible,.opt:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Trocas de turma</h1>
+<p class="sub">Eletivas 2027 · 2º ano. Quer trocar de turma? Veja quem quer trocar com você.</p>
+<div id="cfg" class="err" hidden>Este site ainda não está ligado ao quadro de pedidos. Avise quem cuida dele.</div>
+
+<section class="card">
+  <h2>1. Quem é você?</h2>
+  <div class="box"><input id="q" type="search" placeholder="Seu nome ou sobrenome" autocomplete="off" autocapitalize="words" aria-label="Buscar nome"><ul class="sug" id="sug" hidden></ul></div>
+  <p class="msg" id="qmsg" hidden></p>
+</section>
+
+<section class="card" id="s2" hidden>
+  <h2>2. Qual turma você quer trocar?</h2>
+  <p class="hint"><span id="who"></span>, estas são as suas turmas. Escolha a que você quer deixar.</p>
+  <ul class="opts" id="tenhoList"></ul>
+</section>
+
+<section class="card" id="s3" hidden>
+  <h2>3. Em qual turma você aceitaria ficar?</h2>
+  <p class="hint">Marque uma ou mais. Só aparecem turmas da mesma categoria.</p>
+  <div id="queroBox"></div>
+  <div class="row" id="actions" hidden>
+    <button class="btn" id="bBuscar" type="button">Ver quem quer trocar comigo</button>
+  </div>
+</section>
+
+<section class="card" id="resCard" hidden aria-live="polite">
+  <h2>Resultado</h2>
+  <div id="res"></div>
+</section>
+
+<section class="card" id="pubCard" hidden>
+  <h2>Não achou ninguém? Publique seu pedido</h2>
+  <p class="hint">Quem pedir uma troca que combine com a sua vai ver o seu nome, a turma que você tem e o contato que você deixar. Se não quiser deixar contato, tudo bem: deixe em branco e a pessoa procura você na escola.</p>
+  <label for="contato" class="hint" style="display:block;margin:0 0 6px">E-mail ou telefone (opcional)</label>
+  <input id="contato" type="text" maxlength="80" autocomplete="off" placeholder="nome@email.com ou telefone">
+  <div class="row"><button class="btn sec" id="bPub" type="button">Publicar meu pedido</button></div>
+  <div id="pubMsg" aria-live="polite"></div>
+</section>
+
+<section class="card" id="mineCard" hidden>
+  <h2>Seus pedidos publicados</h2>
+  <p class="hint">Ficam salvos só neste aparelho. Volte aqui para ver se alguém combinou com você.</p>
+  <ul class="mine" id="mine"></ul>
+  <div id="mineMsg" aria-live="polite"></div>
+</section>
+
+<p class="small-note">Este site só ajuda vocês a se encontrarem. Veja com a escola como oficializar a troca. Não compartilhe este link fora da turma.</p>
+</main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxMF-W8fV23E76LCeKpdL1-Xx0kjY5ON5aZr4E7K2CF9awI1bvnpuAccq7IsdxVyX_P/exec";
+const D={"S":["Alexandre Kon","Alice Ancona Lopez de Magalhães Dias","Alice Caetano de Marinis","Alice Chevrier de Albuquerque Tuono","Alice Dias Batista de Castro Barros","Alice Veloso Mourão","Amanda Chen Ng","Ana Luiza de Toledo Tavares","Ana Meirelles Madeira","André Cardoso Rocha","André Martin Fernandes","André Serrani Leventhal","Anita Czeresnia Ribeiro Gomes","Anna Guardia de Ranieri","Antônio Bastos Tigre Megale","Antonio Campello Secco","Antonio Jens de Mello","Antonio Martini Vieira","Antonio Massi Nazarian","Antonio Risson Oliveira","Antônio Salgado Ribeiro Coutinho","Artur Jardim Ferreira","Beatriz da Rocha Azevedo Mattos","Beatriz Salguero Sarkissian","Beatriz Stiernet Martins Pereira","Beatriz Weiss Minerbo","Beatriz Yamane Sister","Bella Vargas Kerbes","Benjamin Dallacqua Korkes","Bernardo de Pina Ribeiro","Bernardo Di Petta Quintão","Bernardo Turcheto Dias da Silva","Betina Silva Thomazinho Cunha","Bruna Krahenbuhl de Castilho","Bruno Steiner Brianezi","Bruno Tubertini Delmorio","Bruno Xirau Caccia Bava","Caio Bragaglia Genga","Caio Cardoso de Almeida Souza","Caio Hashimoto Toledo","Caio Mussio Tavollassi","Camila Zaclis Bronstein","Camilla Vital Pallante Ferreira","Carmela Meraz Natali","Carolina Akemi Ferreira Oya","Carolina Dudas Vieira","Carolina Franco Montoro França","Carolina Orrico Mascarenhas","Carolina Wendel Carneiro Queiroz","Catarina Menconi Pricoli","Cecília Cirello Coelho Pamplona","Cecilia de Mello Santos Rondino","Cecilia Inui Paschoal","Cecilia Jacob Azevedo","Cecilia Landmann Fernandes","Cecília Soldi Longo dos Santos","Cecília Vasconcelos Behar","Clara Foz Guerrero","Cleo Pita Fragoso","Cristina Menezes Carletti","Daniel Nasser Kahn","Daniel Oliveira Barbarino","Daniela Lacombe Farina","Eduardo Almeida Leite Mendonça de Barros","Eduardo Araujo de Freitas","Eduardo Sodré de Sousa","Elisa Dellape Fernandes Pita","Enrico Bruno Bertolazzi","Enrico Campagnari Guilhem","Enzo Borges Galbetti","Enzo Oliveira Cocuzza","Eric Chen Ng","Estela Lindenberg Zockun","Felipe Affonso Ferreira Fernandes","Felipe Artimonte Szarf","Felipe Borges Garcia","Felipe Campos Engel","Felipe Costa Zanatta","Felipe de Arruda Mello Cataldi","Felipe do Prado Valladares Saracchi","Felipe Fernandes Neves","Felipe Gomes de Ávila","Felipe Scozzafave da Silva","Felipe Tuttoilmondo Pereira Leite","Flora Del Mar Goes","Francisca Fonseca Alegria","Francisco Coimbra Wielewicki","Frederico Lyrio Searson","Frederico Rosenburg Mendonça de Barros","Gabriel Calvo Normand","Gabriel Fusco Pardal","Gabriel Piovesan Assumpção","Gabriel Ragazzo Brito","Gabriel Rodrigues Freitas","Gabriel Theodoro Mota Mourão","Gabriela Bonaccorso Lamego","Gabriela Funaro Favarão","Gabriela Liberman Stein","Gabriela Pereira Barretto Brech","Giulia Mieli Magno","Guilherme Bayeux Guedes Nunes","Guilherme Escoboza Izzo","Guilherme Hasegawa Guimaraes","Guilherme Issa Cevasco","Guilherme Lima Leite Cesar","Gustavo Conti Della Manna","Gustavo Parkinson Stensen","Helena Barone Della Manna","Helena Bonaccorso Lamego","Helena dos Santos Tavano","Helena Fonseca Panachão","Heloisa Pinho Martins Ribeiro","Heloísa Santos Wolff","Henrique Gimenez Jarina Girardi","Iolanda Cintra Bonafe","Isabel Cassettari Musa","Isabel Maaz Alvarez Dequech","Isabela Amato Moraes","Isabela Ciampolini Capobianco","Isabela Jacon Nunes da Cunha","Isabella Furlan Villares","Joana Falcão Bauer Lourenço Gasparian","João de Souza Amaral Guimarães","Joao Duva Rapoport","João Guilherme de Castro Cunha Assumpção","Joao Pascoal Becker","Joaquim Beltrão Gomide","Joaquim Campos Partezani Rodrigues","Joaquim Cândido Yahn Daloia","Joaquim Colli Galias Vargas","Joaquim Fernandes da Silva Reis","José Macchione Bielawski","Julia Biselli Ranalli Fonseca","Julia Goulart Poltronieri","Julia Maaz Alvarez Dequech","Julia Nitrini Batista","Julia Picasso Barbosa","Kaue Marin Turley","Lara Batolla Gaertner","Lara Soares de Moura Campos Toledo","Larissa de Biaggi","Laura Coutinho Lafraia","Laura Ferraz de Andrade Dib","Leonardo Fusco Pardal","Leticia Baiardi Sinay Neves","Letícia Forbes Alvim","Letícia Fritelli Coelho","Leticia Meggiolaro Paes de Azevedo","Leticia Ralston Fonseca de Faria","Leticia Weiss Minerbo","Lorena Ballarin Moliterno","Lorena Dias da Rocha Bicudo","Lorenzo de Vitto Palmeira","Lorenzo Molina Zelada","Lorenzo Procopio Gonzalez","Luana de Miranda Azevedo","Luana Feliciano Junqueira","Luca Santoro Brighi","Luca Varalla Levy","Lucas Bonaccorso Fonseca","Lucas Guimarães Deccache","Lucas Sandy Lippi Severino","Luis Antonio Cury Germanos","Luisa de Castro Peixoto Fogaca","Luísa Spinha de Toledo e Domingues","Luiza de Arruda Mello Cataldi","Luiza Galletti Munkeviz","Luiza Juliano Lopes Amado Simões","Luiza Werneck de Souza Dias","Malu Haddad Grazinoli","Manoela Ragazzo Brito","Manuel Pasquini de Souza","Manuela Cardozo Zorovich Marques","Manuela Frazão Fajtlowicz","Manuela Yumi Hashimoto Gallego Colina","Marcello Ferraresi Lacerda de Almeida","Maria Alice de Luca Brandão","Maria Antonia Albuquerque Cury Rezende","Maria de Andrade Mello","Maria Eduarda Gaspar de Albuquerque Maranhão","Maria Izabel Németh Vaz Guimarães","Maria Luiza Loducca Rosolia","Maria Pinheiro Franco Tavares","Maria Vitoria Szanto Mendes dos Santos","Marina de Luca Longo","Marina Friedheim","Marina Vaz Galetti Alexandre","Mario Pirozzi Paes de Barros","Martim Mazzetto Sampaio","Mateus Beraldo Abrahão","Matheus Barbosa Batista","Matias Barreto Costa Carvalho","Max de Paula Eduardo Porto","Miguel Dias de Freitas","Nicole Maximo de Oliveira","Nina Martinoja Madeira Campos","Nui Tone Silveira Correa","Olivia Bustillos Andrade","Olivia de Vasconcelos Leite Groch","Paola Hirai Buchberger","Paola Magario de Mattos Barretto","Paula Medeiros Lacorte Gianesi","Paulo Luciani Parron","Pedro Bonumá Andrade e Silva","Pedro Carmagnani Schalch","Pedro Monteiro Fajersztajn","Pedro Salerno","Pedro Souza Balsani","Pietra Biagi Fabri","Pietro Lima Nunes Terracini","Rafael Dellamea","Rafael Denfeldt Martins","Rafael Gazel de Araújo","Rafael Jisu de Oliveira Kim","Rafael Partenazi Santos","Rafael Vieira Marques de Azevedo","Rafael Zausner Zylberstajn","Rafaela Dalmeida Di Segni","Rafaela Minekava Ferraz","Rodrigo Cristini Opice Leão","Rodrigo Guarnieri Aldighieri","Sébastien Save de Beaurecueil Lee","Sofia Helzel Munerato","Sofia Nebuya Miyaki","Sofia Ries Ronca Pregnolatto Martinez","Sophia Almeida de Freitas e Oliveira","Sophie Achkharian Flores","Stela Maria Mendonça Cunha Soares","Téo de Goeye de Arruda Botelho","Teodoro Fernandes da Silva Reis","Teresa Whately Bicudo","Tereza de Souza Campos Meirelles","Thales Pinsky Coutinho","Theo Estefano","Theo Pomarico de Paula Souza","Thiago Seber Ponte","Tiago Buchaim dos Santos Gagliardi","Tiago Guimaraes de Bonis","Tiago Zanotti Magalhães","Tomas Moreira de Souza Epifani","Valentina Barbosa Vicchiato","Victor Alexandre Hirata Arantes","Victoria de Andrade Milano","Victória Franco Wongchowski","Victoria Maluf Tognola de Oliveira Silva","Vitor Watanabe Nakao","Vitoria Souza Evangelista","Yasmin Hachiya Kawahara","Yolanda Dias Jacobik","Yoni Zingerevitz Cukierman"],"C":[["Pesquisa Autoral","Comida: cultura, arte e nutrição G1",[14,17,52,80,82,98,141,184,205,213,235]],["Pesquisa Autoral","Design F1",[3,8,11,24,36,41,53,56,67,99,107,109,160,164,181,214,221,230,231]],["Pesquisa Autoral","Design G2",[2,12,26,58,62,70,84,121,124,149,150,165,176,182,196,203,219]],["Pesquisa Autoral","Design H3",[1,4,22,31,34,39,44,45,101,111,116,118,120,133,174,175,188,194,222,227]],["Pesquisa Autoral","Experiência Matemática H1",[20,35,40,60,64,68,71,77,79,81,92,105,129,137,154,158,162,232,237]],["Pesquisa Autoral","Exploração espacial e Mistérios do Universo G1",[19,74,75,83,89,94,102,110,119,122,142,144,179,193,204,207,211,216,234,249]],["Pesquisa Autoral","Filosofia e Cultura H1",[48,61,88,128,138,157,248]],["Pesquisa Autoral","Fronteiras e Migrações: o Outro do outro lado E1",[6,16,66,103,104,117,125,131,140,145,152,166,168,169,170,178,195,201,243]],["Pesquisa Autoral","Literatura dos silenciados no Brasil E1",[7,23,42,46,47,54,55,136,146,147,238,240,246]],["Pesquisa Autoral","Neurociência E1",[9,15,49,72,96,97,134,180,189,190,199,200,217,223,242,244]],["Pesquisa Autoral","Neurociência F2",[18,27,33,51,63,76,85,95,113,115,173,177,183,185,191,229]],["Pesquisa Autoral","Psicologia G1",[5,57,93,114,135,139,151,156,163,167,171,192,218,224,225,247]],["Pesquisa Autoral","Psicologia H2",[13,32,43,59,108,112,126,148,155,161,172,186,197,198,208,226,245]],["Pesquisa Autoral","Santa Makers E1",[0,10,29,30,78,86,87,91,123,127,143,159,187,202,206,210,212,228,239,241]],["Pesquisa Autoral","Santa Makers F2",[21,25,28,37,38,50,65,69,73,90,100,106,130,132,153,209,215,220,233,236]],["Línguas","Espanhol: básico E1",[8,11,27,33,36,38,41,62,83,85,95,113,121,132,135,149,203,205,209,218,230]],["Línguas","Espanhol: básico E2",[2,14,28,63,65,67,76,84,106,122,124,130,142,153,177,185,204,207,219,229,236]],["Línguas","Espanhol: básico E3",[3,5,18,51,52,69,102,107,110,115,144,164,191,214,220,224,231,233,247]],["Línguas","Espanhol: básico F4",[1,4,7,35,64,92,101,108,111,116,118,134,152,154,166,170,180,189,197,206,223,239,242,246,248]],["Línguas","Espanhol: básico F5",[10,20,29,30,34,46,48,55,66,72,79,87,96,97,112,125,126,133,158,198,202,208,210,212,244]],["Línguas","Espanhol: básico F6",[0,6,13,16,23,31,44,59,60,86,88,91,103,105,117,120,145,147,168,175,186,222,226,243]],["Línguas","Francês: básico E1",[17,19,21,24,25,37,53,56,57,70,80,89,93,94,99,109,225,249]],["Línguas","Francês: básico F2",[15,32,42,43,47,49,77,78,81,123,138,140,148,155,169,194,195,199,200]],["Línguas","Inglês: Critical Thinking in English G1 E1",[12,90,98,114,139,150,151,160,163,165,167,171,181,183,193,196,215,234,235]],["Línguas","Inglês: Critical Thinking in English G1 F2",[9,40,61,68,71,128,136,143,146,157,159,161,162,172,187,190,227,232,241,245]],["Línguas","Inglês: Critical Thinking in English G2 E1",[26,50,58,73,74,75,82,100,119,141,156,173,176,179,182,184,192,211,213,216,221]],["Línguas","Inglês: Critical Thinking in English G2 F2",[22,39,45,54,104,127,129,131,137,174,178,188,201,217,228,237,238,240]],["Educação Física","Bola no pé fem. E1",[1,172,174,227]],["Educação Física","Bola no pé masc. E3",[20,31,34,35,40,60,64,68,71,77,79,81,88,92,101,105,126,128,129,137,154,158,161,162,175,232,237,245]],["Educação Física","Bola no pé masc. G7",[11,18,21,28,36,63,65,67,69,73,90,100,106,130,153,160,191,209,214,215,221,229,233]],["Educação Física","Bola no pé masc. H8",[0,9,10,15,16,29,30,87,91,103,104,123,127,131,143,152,159,189,202,206,212,228,239,241]],["Educação Física","Brincadeiras e Jogos G4",[8,37,38,50,56,113,183,220,236]],["Educação Física","Circo e ginásticas E2",[13,39,44,61,111,116,120,133,155,188,198,208,222,248]],["Educação Física","Circo e ginásticas F3",[5,52,114,144,150,151,167,207,224]],["Educação Física","Esportes com mão F3",[14,17,19,70,75,80,82,83,89,93,94,98,102,119,122,124,141,171,192,193,196,203,204,205,211,213,216,219,234,235,249]],["Educação Física","Esportes com mão H5",[6,23,66,78,86,125,145,147,187,190,199,201,210,243]],["Educação Física","Movimento e ritmo E2",[4,22,32,43,45,48,59,108,112,118,138,148,157,186,194,197,226]],["Educação Física","Movimento e ritmo F3",[2,12,26,57,58,62,74,84,110,121,135,139,142,149,156,163,165,176,179,182,184,218,225,247]],["Educação Física","Movimento e ritmo G5",[3,24,25,27,33,41,51,53,76,85,95,99,107,109,115,132,164,173,177,181,185,230,231]],["Educação Física","Movimento e ritmo H6",[7,42,46,47,49,54,55,72,96,97,117,134,136,140,146,166,168,169,170,178,180,195,200,217,223,238,240,242,244,246]],["Práticas em Cidadania","Aldeia Indígena Xavante 1",[5,26,30,34,43,55,75,85,96,97,98,109,163,180,181,199,209,214,223,230,231,248]],["Práticas em Cidadania","Aldeia Indígena Xavante 2",[62,68,86,92,95,117,119,120,121,122,127,136,144,149,151,154,159,167,182,186,227,243]],["Práticas em Cidadania","Aldeia Indígena Xingu 1",[6,18,29,54,71,72,79,94,99,107,108,129,130,132,139,140,148,169,198,210,221,249]],["Práticas em Cidadania","Aldeia Indígena Xingu 2",[2,4,7,10,11,14,15,38,41,51,66,81,93,110,126,142,147,170,190,191,205,217]],["Práticas em Cidadania","Aldeia Indígena Xingu 3",[8,20,32,47,84,101,118,146,177,179,185,196,202,211,216,218,219,226,233,235,240,241]],["Práticas em Cidadania","Aldeia Indígena Xingu 4",[1,24,28,33,53,56,57,67,100,103,112,152,155,173,195,201,203,206,229,245,246,247]],["Práticas em Cidadania","Aldeia Indígena Xingu 5",[0,12,13,16,21,31,35,50,58,59,63,78,105,106,124,150,166,178,208,212,224,239]],["Práticas em Cidadania","Aldeia Indígena do Rio Arapiuns 1 (2º sem.)",[25,37,40,45,46,64,83,87,88,89,102,125,138,141,171,172,174,192,204,215,220,232,236,237,238]],["Práticas em Cidadania","Estágio Participativo 1",[3,23,48,70,76,77,145,164,165,176,197,207,213]],["Práticas em Cidadania","Já fiz amazônia 1",[22,36,65,91,128,153,156,189,234,244]],["Práticas em Cidadania","Lençóis Maranhenses 1 (2º sem.)",[9,19,44,60,61,69,74,80,114,116,131,143,158,168,175,183,184,193]],["Práticas em Cidadania","Lençóis Maranhenses 2 (2º sem.)",[27,42,52,73,90,111,113,133,134,161,162,187,194,200,225,242]],["Práticas em Cidadania","Quilombo Ivaporunduva 1",[17,39,49,82,104,115,123,135,137,157,160,188,222,228]],["Disciplinar do 1º semestre","Biologia - Biologia Marinha",[8,67,84,86,87,89,92,99,100,108,109,111,124,125,139,161,165,182,196,202,206,225]],["Disciplinar do 1º semestre","Filosofia - Mais de vinte séculos de amizade",[1,3,7,12,47,55,57,76,93,116,126,134,135,136,138,140,147,150,151,152,155,169,171,172,174,185,188,197,224,230,240,244,245]],["Disciplinar do 1º semestre","Física - A Física no corpo humano: do movimento à imagem",[9,16,18,27,33,49,61,62,63,72,85,95,98,113,119,141,143,144,173,179,184,187,200,207,222,229,242]],["Disciplinar do 1º semestre","Física - Energia: máquinas e motores em ação",[0,17,19,23,28,36,45,60,69,73,77,78,79,81,83,94,106,123,130,137,153,158,189,193,203,204,205,210,215,221,249]],["Disciplinar do 1º semestre","Geografia - Geografia da América Latina",[6,15,24,41,43,46,48,52,53,56,66,96,112,117,121,128,145,154,156,164,166,167,168,186,198,208,213,241,243,246]],["Disciplinar do 1º semestre","História - A África nos séculos XX e XXI",[2,13,21,26,38,51,54,58,88,91,97,104,107,110,132,133,142,146,148,170,178,181,194,195,201,223,226,231,234]],["Disciplinar do 1º semestre","Matemática - Estatística e tratamento de dados",[4,20,31,32,37,39,44,68,71,75,101,105,122,163,192,209,211,212,214,235,236]],["Disciplinar do 1º semestre","Matemática - Lógica",[10,11,14,22,29,30,34,35,40,64,65,70,74,80,82,90,102,103,118,120,127,129,131,149,159,162,177,183,190,191,216,218,219,220,227,232,233,237,239]],["Disciplinar do 1º semestre","Texto - Oficina de escrita",[5,25,42,50,59,114,115,157,160,175,176,180,199,217,228,238,247,248]],["Disciplinar do 2º semestre","Biologia - Biologia Marinha",[3,5,10,12,13,24,33,40,45,51,52,58,63,75,85,96,98,110,115,133,135,160,172,184,197,205,217,222,223,224,231,242,248]],["Disciplinar do 2º semestre","Biologia: Bioluz",[2,39,72,94,121,138,143,165,171,173,182,193,194,196,225,227]],["Disciplinar do 2º semestre","Física - A Física no corpo humano: do movimento à imagem",[61]],["Disciplinar do 2º semestre","Física - Energia: máquinas e motores em ação",[11,21,29,37,38,67,74,89,90,92,93,100,105,108,118,119,122,127,161,183,192,206,209,211,212,216,219,220]],["Disciplinar do 2º semestre","Geografia - O século XXI segundo a Geografia",[14,15,26,34,41,65,76,97,99,102,103,113,124,130,131,145,149,157,159,170,177,178,185,187,190,218,230,236,241,245,247]],["Disciplinar do 2º semestre","História - A África nos séculos XX e XXI",[6,8,42,46,47,48,55,56,57,62,66,84,86,95,111,112,116,117,128,134,136,140,141,144,147,150,151,155,156,164,166,167,168,169,186,198,208,240,246]],["Disciplinar do 2º semestre","História - História milenar do extremo oriente: permanências e rupturas entre China e Japão",[1,7,17,19,22,54,69,70,82,88,104,107,109,114,120,123,125,132,139,142,146,148,152,174,176,179,181,188,191,195,201,202,210,213,226,233,234,243,244,249]],["Disciplinar do 2º semestre","Matemática - Estatística e tratamento de dados",[27,30,35,49,50,53,64,77,80,87,91,106,129,137,153,158,162,175,180,199,203,228,229,232,237,238,239]],["Disciplinar do 2º semestre","Matemática - Lógica",[0,4,9,16,18,20,23,25,28,31,32,36,43,44,59,60,68,71,73,78,79,81,83,101,126,154,163,189,200,204,207,214,215,221,235]]]};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const N=D.S.map(norm);
+const mine=D.S.map(()=>[]);
+D.C.forEach((c,ci)=>c[2].forEach(i=>mine[i].push(ci)));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const key=ci=>D.C[ci][0]+" › "+D.C[ci][1];
+const fam=n=>n.replace(/\s+[E-H]\d+$/,"").replace(/\s+\d+(\s*\(2º sem\.\))?$/,"");
+const byKey=new Map(D.C.map((c,ci)=>[key(ci),ci]));
+const label=k=>{const ci=byKey.get(k);return ci==null?k:D.C[ci][1]};
+const st={i:null,tenho:null,quero:new Set(),busy:false};
+const LS="trocas2027:pedidos";
+const loadMy=()=>{try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return[]}};
+const saveMy=a=>{try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
+const FAIL="Não consegui falar com o servidor. Confira a internet e tente de novo em instantes.";
+
+if(!API||API.indexOf("__")===0)$("cfg").hidden=false;
+
+async function api(params){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=await fetch(API+"?"+new URLSearchParams(params),{signal:ctl.signal});
+    return await r.json();
+  }finally{clearTimeout(t)}
+}
+async function run(btns,box,fn){
+  if(st.busy)return;
+  st.busy=true;btns.forEach(b=>b.disabled=true);
+  try{await fn()}
+  catch(e){box.innerHTML='<div class="err" role="alert">'+esc(FAIL)+'</div>'}
+  finally{st.busy=false;btns.forEach(b=>b.disabled=false)}
+}
+
+/* ---- 1. nome ---- */
+const q=$("q"),sug=$("sug");
+function find(v){const t=norm(v).split(/\s+/).filter(Boolean);if(!t.length)return[];
+  return N.map((n,i)=>t.every(x=>n.includes(x))?i:-1).filter(i=>i>=0)}
+function suggest(){
+  const v=q.value.trim(),m=$("qmsg");m.hidden=true;
+  if(v.length<2){sug.hidden=true;return}
+  const r=find(v);
+  if(!r.length){sug.hidden=true;m.textContent="Não achei esse nome. Tente só o primeiro nome ou um sobrenome.";m.hidden=false;return}
+  if(r.length>8){m.textContent=r.length+" resultados. Continue digitando para filtrar.";m.hidden=false}
+  sug.innerHTML=r.slice(0,8).map(i=>'<li><button type="button" data-i="'+i+'">'+esc(D.S[i])+'</button></li>').join("");
+  sug.hidden=false;
+}
+q.addEventListener("input",suggest);
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=sug.querySelector("button");if(b){pickPerson(+b.dataset.i);q.blur()}}});
+sug.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)pickPerson(+b.dataset.i)});
+
+function resetBelow(){
+  st.tenho=null;st.quero.clear();
+  ["s3","actions","resCard","pubCard"].forEach(id=>$(id).hidden=true);
+  $("queroBox").innerHTML="";$("res").innerHTML="";$("pubMsg").innerHTML="";
+}
+function pickPerson(i){
+  st.i=i;sug.hidden=true;$("qmsg").hidden=true;q.value=D.S[i];
+  resetBelow();
+  $("who").textContent=D.S[i].split(" ")[0];
+  $("tenhoList").innerHTML=mine[i].map(ci=>'<li><label class="opt"><input type="radio" name="tenho" value="'+ci+'"><span><span class="t1">'+esc(D.C[ci][1])+'</span><span class="t2">'+esc(D.C[ci][0])+' · '+D.C[ci][2].length+' pessoas</span></span></label></li>').join("");
+  $("s2").hidden=false;
+  renderMine();
+}
+$("tenhoList").addEventListener("change",e=>{if(e.target.name==="tenho")pickTenho(+e.target.value)});
+
+/* ---- 2/3. turmas ---- */
+const optHtml=j=>'<li><label class="opt"><input type="checkbox" value="'+j+'"><span><span class="t1">'+esc(D.C[j][1])+'</span><span class="t2">'+D.C[j][2].length+' pessoas</span></span></label></li>';
+function pickTenho(ci){
+  st.tenho=ci;st.quero.clear();
+  ["actions","resCard"].forEach(id=>$(id).hidden=true);$("res").innerHTML="";$("pubCard").hidden=true;$("pubMsg").innerHTML="";
+  const have=new Set(mine[st.i]),f=fam(D.C[ci][1]);
+  const cand=D.C.map((c,j)=>j).filter(j=>j!==ci&&D.C[j][0]===D.C[ci][0]&&!have.has(j));
+  const same=cand.filter(j=>fam(D.C[j][1])===f),other=cand.filter(j=>!same.includes(j));
+  let h="";
+  if(same.length)h+='<p class="grp">Outro grupo da mesma matéria</p><ul class="opts">'+same.map(optHtml).join("")+'</ul>';
+  if(other.length)h+='<details class="more"'+(same.length?"":" open")+'><summary>'+(same.length?"Ou outras matérias":"Outras matérias")+' da categoria “'+esc(D.C[ci][0])+'” ('+other.length+')</summary><ul class="opts">'+other.map(optHtml).join("")+'</ul></details>';
+  if(!h)h='<p class="msg">Não há outras turmas desta categoria para trocar.</p>';
+  $("queroBox").innerHTML=h;$("s3").hidden=false;
+}
+$("queroBox").addEventListener("change",e=>{
+  if(e.target.type!=="checkbox")return;
+  const j=+e.target.value;e.target.checked?st.quero.add(j):st.quero.delete(j);
+  $("actions").hidden=!st.quero.size;
+  if(!st.quero.size){$("pubCard").hidden=true;$("resCard").hidden=true}
+});
+
+/* ---- resultados ---- */
+function showResults(list,extraHtml){
+  let h=extraHtml||"";
+  if(!list.length)h+='<p class="msg">Ninguém combinou com o seu pedido ainda. Publique o seu pedido logo abaixo e volte depois para ver de novo.</p>';
+  else h+='<p class="hint">'+(list.length>1?list.length+" pessoas querem":"1 pessoa quer")+' trocar com você:</p><ul class="res">'+list.map(r=>'<li><div><span class="t1">'+esc(r.nome)+'</span><span class="t2">Está em: '+esc(label(r.tenho))+'</span>'+(r.contato?'<span class="ct">Contato: <b>'+esc(r.contato)+'</b></span>':'<span class="t2">Não deixou contato. Procure essa pessoa na escola.</span>')+'</div>'+(r.contato?'<button class="btn sec small" type="button" data-copy="'+esc(r.contato)+'">Copiar</button>':'')+'</li>').join("")+'</ul>';
+  $("res").innerHTML=h;$("resCard").hidden=false;
+  $("resCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+const queroKeys=()=>[...st.quero].map(key).join("|");
+$("bBuscar").addEventListener("click",()=>{
+  const b=$("bBuscar");
+  run([b],$("res"),async()=>{
+    $("res").innerHTML='<p class="msg">Procurando…</p>';$("resCard").hidden=false;
+    const j=await api({acao:"buscar",tenho:key(st.tenho),quero:queroKeys()});
+    if(!j.ok){$("res").innerHTML='<div class="err" role="alert">'+esc(j.erro||FAIL)+'</div>';return}
+    showResults(j.resultados);
+    $("pubCard").hidden=false;
+  });
+});
+document.addEventListener("click",e=>{
+  const c=e.target.closest("button[data-copy]");
+  if(!c)return;
+  const txt=c.dataset.copy;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{c.textContent="Copiado!"}).catch(()=>{c.textContent="Selecione e copie"});
+});
+
+/* ---- publicar ---- */
+$("bPub").addEventListener("click",()=>{
+  const b=$("bPub");
+  run([b],$("pubMsg"),async()=>{
+    $("pubMsg").innerHTML="";
+    const j=await api({acao:"publicar",nome:D.S[st.i],tenho:key(st.tenho),quero:queroKeys(),contato:$("contato").value.trim()});
+    if(!j.ok){$("pubMsg").innerHTML='<div class="err" role="alert">'+esc(j.erro||FAIL)+'</div>';return}
+    const a=loadMy();a.push({id:j.id,codigo:j.codigo,nome:D.S[st.i],tenho:key(st.tenho),quero:[...st.quero].map(key)});saveMy(a);
+    $("contato").value="";
+    $("pubMsg").innerHTML='<div class="ok">Pedido publicado! Código para apagar: <b>'+esc(j.codigo)+'</b>. Ele também fica salvo neste aparelho. Volte depois e clique em “Ver quem quer trocar comigo”.</div>';
+    renderMine();
+    showResults(j.resultados);
+  });
+});
+
+/* ---- meus pedidos ---- */
+function renderMine(keepOpen){
+  const a=loadMy().filter(p=>st.i==null||p.nome===D.S[st.i]);
+  $("mineCard").hidden=!a.length&&!keepOpen;
+  if(!keepOpen)$("mineMsg").innerHTML="";
+  $("mine").innerHTML=a.map(p=>'<li><span class="t1">'+esc(label(p.tenho))+'</span><span class="t2">Quer: '+esc(p.quero.map(label).join("; "))+'</span><div class="row" style="margin-top:8px"><button class="btn sec small" type="button" data-ver="'+esc(p.id)+'">Ver quem combinou</button><button class="btn sec small" type="button" data-del="'+esc(p.id)+'">Apagar</button></div></li>').join("");
+}
+$("mine").addEventListener("click",e=>{
+  const v=e.target.closest("[data-ver]"),d=e.target.closest("[data-del]");
+  if(!v&&!d)return;
+  const id=(v||d).dataset.ver||(v||d).dataset.del,all=loadMy(),p=all.find(x=>x.id===id);
+  if(!p)return;
+  const btns=[...$("mine").querySelectorAll("button")];
+  if(v)run(btns,$("mineMsg"),async()=>{
+    $("mineMsg").innerHTML="";
+    const j=await api({acao:"buscar",tenho:p.tenho,quero:p.quero.join("|")});
+    if(!j.ok){$("mineMsg").innerHTML='<div class="err" role="alert">'+esc(j.erro||FAIL)+'</div>';return}
+    showResults(j.resultados);
+  });
+  else run(btns,$("mineMsg"),async()=>{
+    $("mineMsg").innerHTML="";
+    const j=await api({acao:"apagar",id:p.id,codigo:p.codigo});
+    if(j.ok||/Não achei/.test(j.erro||"")){saveMy(all.filter(x=>x.id!==id));renderMine(true);$("mineMsg").innerHTML='<div class="ok">Pedido apagado.</div>'}
+    else $("mineMsg").innerHTML='<div class="err" role="alert">'+esc(j.erro||FAIL)+'</div>';
+  });
+});
+</script></body></html>
